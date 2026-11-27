@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Digital Doppelgänger logo">
+  <defs>
+    <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#logo-bg)"/>
+  <path d="M20 39.5V25.8C20 21.5 23.6 18 28 18h8c4.4 0 8 3.5 8 7.8v8.7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M27 45.5V30.8c0-1.9 1.6-3.4 3.5-3.4h3c1.9 0 3.5 1.5 3.5 3.4v9.7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 46v-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="45.5" cy="44.5" r="4" fill="#93c5fd"/>
+</svg>
