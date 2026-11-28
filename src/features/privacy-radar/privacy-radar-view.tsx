@@ -46,7 +46,7 @@ import {
 import { mockPrivacyRadarService } from "@/lib/services";
 import { useAppStore } from "@/store/app-store";
 import { RelativeTime } from "@/components/shared/relative-time";
-import { cn, formatFileSize } from "@/lib/utils";
+import { cn, formatFileSize, withBasePath } from "@/lib/utils";
 import type {
   DetectionKind,
   RedactionMode,
@@ -98,7 +98,8 @@ export function PrivacyRadarView() {
     source === "sample" ? sampleDocument.name : uploadedFile?.name ?? "uploaded-file";
   const uploadedPreviewUrl =
     uploadedPreview?.file === uploadedFile ? uploadedPreview.url : null;
-  const imageSrc = source === "sample" ? sampleDocument.src : uploadedPreviewUrl;
+  const imageSrc =
+    source === "sample" ? withBasePath(sampleDocument.src) : uploadedPreviewUrl;
   const hasPreview = Boolean(imageSrc) && !isPdf;
   const selectedCount = selectedIds.length;
   const redactionSignature = [

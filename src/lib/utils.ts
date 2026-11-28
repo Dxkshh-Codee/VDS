@@ -5,6 +5,13 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export function withBasePath(path: string) {
+  if (!path.startsWith("/")) return path;
+  return `${basePath}${path}`;
+}
+
 export function formatDate(date: string | number | Date, options?: Intl.DateTimeFormatOptions) {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",

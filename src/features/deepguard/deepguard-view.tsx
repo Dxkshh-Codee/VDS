@@ -33,7 +33,7 @@ import {
   verificationChecklist,
 } from "@/data/deepguard";
 import { mockDeepGuardService } from "@/lib/services";
-import { cn, formatDate, riskTone } from "@/lib/utils";
+import { cn, formatDate, riskTone, withBasePath } from "@/lib/utils";
 import type { DeepGuardResult, MediaKind } from "@/types";
 
 const mediaTabs: { value: MediaKind; label: string; icon: typeof ImageIcon }[] = [
@@ -63,7 +63,7 @@ export function DeepGuardView() {
   async function loadDemoCase() {
     setLoadingSample(true);
     try {
-      const response = await fetch("/images/deepguard-sample.svg");
+      const response = await fetch(withBasePath("/images/deepguard-sample.svg"));
       if (!response.ok) throw new Error("Sample not available");
       const blob = await response.blob();
       const sampleFile = new File([blob], "sample-portrait.svg", {
